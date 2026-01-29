@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roman Numeral Converter</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #e6e6e6;
+      font-family: "Times New Roman", serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      letter-spacing: 3px;
+      margin-bottom: 25px;
+    }
+
+    .box {
+      width: 430px;
+      background: linear-gradient(#1a1d45, #12142e);
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+
+    .box p {
+      color: white;
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 15px;
+      font-size: 42px;
+      background: #0b0e2a;
+      border: 2px solid #2f337a;
+      color: white;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    input::-webkit-inner-spin-button {
+      opacity: 1;
+      height: 50px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 18px;
+      font-size: 22px;
+      font-weight: bold;
+      background: #f6b544;
+      border: none;
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 25px;
+      background: linear-gradient(#1a1d45, #12142e);
+      color: white;
+      padding: 20px;
+      font-size: 40px;
+      letter-spacing: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      min-height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>ROMAN NUMERAL<br>CONVERTER</h1>
+
+    <div class="box">
+      <p>Enter a Number:</p>
+
+      <input type="number" id="num" min="1" max="3999" value="89">
+
+      <button >Convert</button>
+    </div>
+
+    <div class="result" id="output">LXXXIX</div>
+  </div>
+  <script>
+  const input = document.getElementById("num");
+  const output = document.getElementById("output");
+  const button = document.querySelector("button");
+
+  function toRoman(num) {
+    if (num < 1  num > 3999  isNaN(num)) return "—";
+
+    const romans = [
+      ["M",1000],["CM",900],["D",500],["CD",400],
+      ["C",100],["XC",90],["L",50],["XL",40],
+      ["X",10],["IX",9],["V",5],["IV",4],["I",1]
+    ];
+
+    let result = "";
+    let n = num;
+
+    for (let [r, v] of romans) {
+      while (n >= v) {
+        result += r;
+        n -= v;
+      }
+    }
+    return result;
+  }
+
+  button.addEventListener("click", () => {
+    const value = Number(input.value);
+    output.textContent = toRoman(value);
+  });
+</script>
+</body>
+</html>
